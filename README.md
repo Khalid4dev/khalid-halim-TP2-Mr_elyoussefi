@@ -52,17 +52,20 @@ This project is a bank account management service built with Spring Boot. It dem
 ## 💿 Installation
 
 1. Clone the repository:
+
 ```bash
 git clone <repository-url>
 cd TP2-ELYO
 ```
 
 2. Build the project:
+
 ```bash
 ./mvnw clean install
 ```
 
 Or on Windows:
+
 ```bash
 mvnw.cmd clean install
 ```
@@ -76,6 +79,7 @@ Run the application using Maven:
 ```
 
 Or on Windows:
+
 ```bash
 mvnw.cmd spring-boot:run
 ```
@@ -99,6 +103,7 @@ The application will start on **port 8081**.
 #### Swagger UI
 
 Access the interactive API documentation at:
+
 ```
 http://localhost:8081/swagger-ui.html
 ```
@@ -152,11 +157,9 @@ query {
 ```graphql
 # Create a bank account
 mutation {
-  addBankAccount(input: {
-    balance: 1000.0
-    currency: "USD"
-    type: "CURRENT_ACCOUNT"
-  }) {
+  addBankAccount(
+    input: { balance: 1000.0, currency: "USD", type: "CURRENT_ACCOUNT" }
+  ) {
     id
     balance
     currency
@@ -166,11 +169,10 @@ mutation {
 
 # Update a bank account
 mutation {
-  updateBankAccount(id: "account-id-here", input: {
-    balance: 1500.0
-    currency: "EUR"
-    type: "SAVINGS_ACCOUNT"
-  }) {
+  updateBankAccount(
+    id: "account-id-here"
+    input: { balance: 1500.0, currency: "EUR", type: "SAVINGS_ACCOUNT" }
+  ) {
     id
     balance
     currency
@@ -187,6 +189,7 @@ mutation {
 ### Account Types
 
 The following account types are supported:
+
 - `CURRENT_ACCOUNT`
 - `SAVINGS_ACCOUNT`
 
@@ -195,11 +198,13 @@ The following account types are supported:
 ### H2 Database Console
 
 Access the H2 database console at:
+
 ```
 http://localhost:8081/h2-console
 ```
 
 **Connection Details:**
+
 - **JDBC URL**: `jdbc:h2:mem:bankdb`
 - **Username**: `sa`
 - **Password**: (leave empty)
